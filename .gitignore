@@ -1,0 +1,11 @@
+# Fichiers personnels : ne jamais publier
+*.xlsx
+*.pdf
+*.heic
+*.HEIC
+*.jpg
+*.jpeg
+*.png
+.env
+.env.*
+.build-cache/
