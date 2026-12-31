@@ -46,6 +46,33 @@ Chaque `git push` sur `main` redéploie la page.
 
 Ouvrez simplement `site/index.html` dans un navigateur (double-clic).
 
+## Application Android (APK)
+
+Le dossier `android/` contient une enveloppe Android (WebView) qui embarque `site/index.html` : la même page,
+hors ligne, sans aucune permission (pas d'accès Internet). L'APK est **compilé par GitHub**, rien à installer sur le PC.
+
+- **Compilation** : workflow « Build Android APK » (`.github/workflows/android.yml`), à chaque push sur `main`,
+  à la demande (*Actions → Build Android APK → Run workflow*) ou lors d'un tag `v*`.
+- **Récupérer l'APK** : *Actions →* dernière exécution *→ Artifacts → simulation-immo-apk* (zip contenant `app-debug.apk`).
+  Avec un tag, l'APK est aussi publié dans *Releases* :
+
+  ```powershell
+  git tag v1.0
+  git push origin v1.0
+  ```
+
+- **Installer** : copiez l'APK sur le téléphone, ouvrez-le, autorisez l'installation depuis cette source
+  (« sources inconnues » pour l'application qui l'ouvre). Android 8.0 minimum. Play Protect peut afficher un avertissement
+  (application hors Play Store).
+- **Données** : vos saisies sont conservées dans l'application (sauvegarde Android désactivée) ; désinstaller l'application
+  les efface. Les liens de l'onglet « Sources » s'ouvrent dans le navigateur du téléphone.
+- **Mises à jour** : l'APK « debug » est signé avec une clé de débogage différente à chaque compilation ; Android refuse alors
+  de mettre à jour l'application installée : désinstallez puis installez la nouvelle version (notez vos paramètres avant).
+  Pour des mises à jour directes, définissez une clé de signature stable dans *Settings → Secrets and variables → Actions* :
+  `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`
+  (le workflow produit alors un APK « release » signé). Ne publiez jamais le fichier de clé.
+- **Si la compilation échoue** : ouvrez les journaux de l'exécution dans l'onglet *Actions* et transmettez le message d'erreur.
+
 ## Limites
 
 - Estimations indicatives : seuls la fiche d'information standardisée (FISE) et l'offre de prêt de la banque font foi.

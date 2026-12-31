@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Signature « release » facultative : fournie par des variables d'environnement (secrets GitHub).
+// Sans elles, seul l'APK « debug » (signé avec la clé de débogage) est produit.
+def keystoreFile = System.getenv('KEYSTORE_FILE')
+
+android {
+    namespace 'fr.perso.simulationimmo'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'fr.perso.simulationimmo'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    if (keystoreFile) {
+        signingConfigs {
+            release {
+                storeFile file(keystoreFile)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystoreFile) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    lint {
+        // Usage personnel (hors Play Store) : les exigences du Store ne doivent pas bloquer la version signée.
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            // La page web (site/index.html) est embarquée telle quelle : une seule source à maintenir.
+            assets.srcDirs = ['src/main/assets', '../../site']
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
